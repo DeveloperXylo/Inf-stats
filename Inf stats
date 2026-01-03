@@ -1,0 +1,43 @@
+game.Players.PlayerAdded:Connect(function(player)
+
+    local function giveAllTools()
+        for _, container in ipairs({game.ServerStorage, game.ReplicatedStorage}) do
+            for _, item in ipairs(container:GetDescendants()) do
+                if item:IsA("Tool") then
+                    item:Clone().Parent = player.Backpack
+                end
+            end
+        end
+    end
+
+    local function maxAllValues(obj)
+        for _, v in ipairs(obj:GetDescendants()) do
+            if v:IsA("BoolValue") then
+                v.Value = true
+            elseif v:IsA("NumberValue") then
+                v.Value = math.huge
+            elseif v:IsA("IntValue") then
+                v.Value = 999999999
+            end
+        end
+    end
+
+    player.CharacterAdded:Connect(function()
+        task.wait(1)
+        giveAllTools()
+        maxAllValues(player)
+    end)
+
+    player.DescendantAdded:Connect(function(desc)
+        if desc:IsA("BoolValue") then
+            desc.Value = true
+        elseif desc:IsA("NumberValue") then
+            desc.Value = math.huge
+        elseif desc:IsA("IntValue") then
+            desc.Value = 999999999
+        elseif desc:IsA("Tool") then
+            desc:Clone().Parent = player.Backpack
+        end
+    end)
+
+end)
